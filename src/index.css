@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Market-Weaver Design System - Bloomberg Terminal meets Sci-Fi */
+
+@layer base {
+  :root {
+    /* Core dark theme - #0a0a0a base */
+    --background: 0 0% 4%;
+    --foreground: 210 40% 98%;
+
+    /* Glass cards */
+    --card: 220 20% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 20% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Cyber Blue - Neutral/Nodes */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Muted backgrounds */
+    --secondary: 220 15% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 220 20% 15%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Alarm Red - Bearish */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & inputs */
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom Market-Weaver tokens */
+    --bullish: 157 100% 50%;
+    --bearish: 0 100% 65%;
+    --neutral: 217 91% 60%;
+    --edge-inactive: 220 10% 25%;
+    --edge-active: 187 100% 50%;
+    
+    /* Glassmorphism */
+    --glass-bg: 220 20% 10% / 0.6;
+    --glass-border: 220 20% 30% / 0.3;
+    --glass-blur: 12px;
+    
+    /* Glow effects */
+    --glow-bullish: 0 0 20px hsl(157 100% 50% / 0.4);
+    --glow-bearish: 0 0 20px hsl(0 100% 65% / 0.4);
+    --glow-primary: 0 0 20px hsl(217 91% 60% / 0.4);
+
+    /* Sidebar */
+    --sidebar-background: 220 20% 6%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* JetBrains Mono for financial data */
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Glass panel effect */
+  .glass-panel {
+    @apply bg-card/60 backdrop-blur-xl border border-white/10 rounded-xl;
+    box-shadow: 
+      0 4px 30px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* Glowing input */
+  .glow-input {
+    @apply bg-secondary/50 border border-border rounded-lg transition-all duration-300;
+  }
+  
+  .glow-input:focus {
+    @apply border-primary ring-2 ring-primary/30;
+    box-shadow: var(--glow-primary);
+  }
+
+  /* Pulsing status indicator */
+  .pulse-live {
+    @apply relative;
+  }
+  
+  .pulse-live::before {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-current animate-ping opacity-75;
+  }
+
+  /* Node card styling */
+  .node-card {
+    @apply glass-panel p-4 min-w-[160px] transition-all duration-300 cursor-pointer;
+  }
+  
+  .node-card:hover {
+    @apply border-primary/50;
+    box-shadow: var(--glow-primary);
+  }
+
+  /* Trigger node special styling */
+  .trigger-node {
+    @apply glass-panel p-5 min-w-[200px] border-primary/50;
+    box-shadow: var(--glow-primary);
+  }
+
+  /* Sparkline placeholder */
+  .sparkline {
+    @apply h-8 w-full opacity-60;
+  }
+
+  /* Grid background pattern with animation */
+  .grid-bg {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .grid-bg::before {
+    content: '';
+    position: absolute;
+    inset: -100%;
+    background-image: 
+      linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: grid-scroll 20s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .grid-bg > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@layer utilities {
+  /* Text colors for market data */
+  .text-bullish {
+    color: hsl(var(--bullish));
+  }
+  
+  .text-bearish {
+    color: hsl(var(--bearish));
+  }
+
+  /* Background colors */
+  .bg-bullish {
+    background-color: hsl(var(--bullish));
+  }
+  
+  .bg-bearish {
+    background-color: hsl(var(--bearish));
+  }
+
+  /* Badge styles */
+  .badge-bullish {
+    background-color: hsl(157 100% 50% / 0.2);
+    color: hsl(157 100% 50%);
+    border: 1px solid hsl(157 100% 50% / 0.3);
+    @apply px-2 py-0.5 rounded-md text-xs font-mono font-medium;
+  }
+  
+  .badge-bearish {
+    background-color: hsl(0 100% 65% / 0.2);
+    color: hsl(0 100% 65%);
+    border: 1px solid hsl(0 100% 65% / 0.3);
+    @apply px-2 py-0.5 rounded-md text-xs font-mono font-medium;
+  }
+
+  /* Cascade ripple animation for nodes */
+  .animate-cascade {
+    animation: cascade 0.6s ease-out forwards;
+  }
+  
+  /* Pulsing glow for trigger node */
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
+
+/* Cascade animation keyframes */
+@keyframes cascade {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-20px);
+    filter: blur(4px);
+  }
+  50% {
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+}
+
+/* Pulse glow animation for trigger */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px hsl(217 91% 60% / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px hsl(217 91% 60% / 0.7);
+  }
+}
+
+/* Pulsing ring animations for empty state */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes pulse-ring-delayed {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+}
+
+/* Animated grid scroll */
+@keyframes grid-scroll {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(60px, 60px);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+.animate-pulse-ring-delayed {
+  animation: pulse-ring-delayed 2s ease-in-out infinite 0.5s;
+}
+
+/* React Flow custom styles */
+.react-flow__background {
+  background-color: hsl(var(--background)) !important;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+
+.react-flow__controls {
+  @apply glass-panel border-none !important;
+}
+
+.react-flow__controls-button {
+  @apply bg-secondary border-border text-foreground hover:bg-accent !important;
+}
+
+.react-flow__minimap {
+  @apply glass-panel border-none !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+/* Breaking News Marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.33%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Glitch text effect for landing page */
+.glitch-text {
+  position: relative;
+  animation: glitch-skew 4s infinite linear alternate-reverse;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+.glitch-text::before {
+  color: hsl(var(--bullish));
+  animation: glitch-effect 3s infinite linear alternate-reverse;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  transform: translateX(-2px);
+}
+
+.glitch-text::after {
+  color: hsl(var(--primary));
+  animation: glitch-effect 2s infinite linear alternate-reverse;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  transform: translateX(2px);
+}
+
+@keyframes glitch-effect {
+  0% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-3px);
+  }
+  40% {
+    transform: translateX(3px);
+  }
+  60% {
+    transform: translateX(-1px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes glitch-skew {
+  0% {
+    transform: skew(0deg);
+  }
+  10% {
+    transform: skew(0.5deg);
+  }
+  20% {
+    transform: skew(-0.5deg);
+  }
+  30% {
+    transform: skew(0deg);
+  }
+  100% {
+    transform: skew(0deg);
+  }
+}
+
+/* Bullish color utility */
+.text-bullish {
+  color: hsl(var(--bullish));
+}
